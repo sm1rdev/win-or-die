@@ -1,10 +1,10 @@
-import pygame
+import abc
 
-class BaseScene():
-    def __init__(self, screen, dt):
-        self.screen = screen
-        self.dt = dt 
+class BaseScene(abc.ABC):
+    def __init__(self):
+        pass
 
+    @abc.abstractmethod
     def run(self):
-        pygame.draw.circle(self.screen, "red", pygame.Vector2(20,20), 20)
+        pass
 

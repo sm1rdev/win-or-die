@@ -1,13 +1,14 @@
 import pygame
 
-from scenes.base import BaseScene
+from .scene_manager import get_current_scene
 from .config import config
 
+
+_game = None
 
 class Game():
     def __init__(self):
         pygame.init()
-
         self.screen = pygame.display.set_mode(config.resolution)
         self.clock = pygame.time.Clock()
         self.running = True
@@ -20,21 +21,23 @@ class Game():
                     self.running = False
 
             self.screen.fill("pink")
-
-            self.scene.run()
+            
+            scene = get_current_scene()
+            if scene is not None:
+                scene.run()
 
             pygame.display.flip()
 
             self.dt = self.clock.tick(config.fps) / 1000
 
         self.close()
-    
-    def load_scene(self, scene: BaseScene):
-        if scene is None:
-            self.running = False
-        self.scene = scene
 
     def close(self):
         pygame.quit()
 
-game = Game()
+def get_game() -> Game:
+    global _game
+    if _game is None:
+        _game = Game()
+    return _game
+
